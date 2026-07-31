@@ -1,0 +1,168 @@
+/* ===============================
+   Reset & Base
+=================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow: hidden; /* whole page fits in the viewport, no scroll */
+}
+
+/* ===============================
+   NAVBAR  (display: inline / inline-block only — no flex)
+=================================== */
+.navbar {
+  position: relative;
+  height: 8vh;
+  min-height: 60px;
+  padding: 0 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eef0f3;
+}
+
+/* Logo - left */
+.logo {
+  display: inline-block;
+  float: left;
+  line-height: 8vh;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2733;
+}
+
+/* Username - right */
+.username {
+  display: inline-block;
+  float: right;
+  margin-top: 14px;
+  background-color: #e8f4ff;
+  color: #2f9bff;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Nav links - centered with absolute positioning (no flex needed) */
+.nav-links {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 8vh;
+}
+
+.nav-links a {
+  display: inline;
+  margin: 0 18px;
+  text-decoration: none;
+  color: #4a5568;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #2f9bff;
+}
+
+.clearfix {
+  clear: both;
+}
+
+/* ===============================
+   HERO SECTION
+=================================== */
+.hero {
+  display: table;      /* lets us vertically center both columns without flex */
+  table-layout: fixed;
+  width: 100%;
+  height: 92vh;         /* fills the rest of the viewport - no page scroll */
+  padding: 0 5%;
+}
+
+.hero-left,
+.hero-right {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.hero-left {
+  width: 48%;
+}
+
+.hero-right {
+  width: 52%;
+  text-align: center;
+}
+
+.hero-left h1 {
+  font-size: 2.5vw;
+  line-height: 1.3;
+  color: #2b3648;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-left h1 span {
+  color: #2f9bff;
+  display: block;
+}
+
+.hero-left p {
+  font-size: clamp(14px, 1vw, 16px);
+  max-width: 420px;
+  color: #7a8494;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.cta-btn {
+  background-color: #2f9bff;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background-color: #1c86ea;
+}
+
+.hero-right img {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* ===============================
+   Responsive tweak
+=================================== */
+@media (max-width: 800px) {
+  body {
+    overflow: auto;
+  }
+  .hero {
+    display: block;
+    height: auto;
+    padding: 30px 5%;
+  }
+  .hero-left,
+  .hero-right {
+    display: block;
+    width: 100%;
+  }
+  .hero-left h1 {
+    font-size: 28px;
+  }
+  .nav-links a {
+    margin: 0 10px;
+    font-size: 13px;
+  }
+}
